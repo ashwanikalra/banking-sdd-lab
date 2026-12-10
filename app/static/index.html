@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Lumen Bank</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">Demo portal: all customers, cards and data are fictional.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Lumen Bank</a>
+      <span class="customer-name" id="header-customer-name"></span>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <div id="content" hidden>
+      <h1 id="greeting">Welcome</h1>
+
+      <section class="panel" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Your profile</h2>
+        <dl class="details">
+          <div><dt>Name</dt><dd id="profile-name"></dd></div>
+          <div><dt>Email</dt><dd id="profile-email"></dd></div>
+          <div><dt>Customer since</dt><dd id="profile-since"></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="cards-heading">
+        <h2 id="cards-heading">Debit cards</h2>
+        <p id="no-cards" hidden>You have no debit cards.</p>
+        <ul class="card-grid" id="card-list"></ul>
+      </section>
+    </div>
+
+    <p id="loading" class="loading">Loading your dashboard…</p>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

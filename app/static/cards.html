@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card details | Lumen Bank</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">Demo portal: all customers, cards and data are fictional.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Lumen Bank</a>
+      <span class="customer-name" id="header-customer-name"></span>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <a class="back-link" href="/">&larr; Back to dashboard</a>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel" id="content" aria-labelledby="card-heading" hidden>
+      <div class="panel-heading">
+        <h1 id="card-heading"></h1>
+        <span id="card-status" class="badge"></span>
+      </div>
+      <dl class="details">
+        <div><dt>Card number</dt><dd id="card-number" class="mono"></dd></div>
+        <div><dt>Expiry</dt><dd id="card-expiry"></dd></div>
+        <div><dt>Status</dt><dd id="card-status-text"></dd></div>
+      </dl>
+
+      <p id="inactive-note" class="note" hidden>This card is inactive and cannot be changed here.</p>
+      <div class="actions">
+        <button type="button" class="button button-danger" id="block-button" hidden>Block card</button>
+        <button type="button" class="button button-primary" id="unblock-button" hidden>Unblock card</button>
+      </div>
+    </section>
+
+    <p id="loading" class="loading">Loading card details…</p>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/card.js"></script>
+</body>
+</html>
