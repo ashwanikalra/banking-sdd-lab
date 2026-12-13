@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import DomainError, NotAuthenticatedError
 from app.customers import repository
-from app.customers.models import Customer
+from app.customers.models import Customer, MailingAddress
 
 
 class CustomerNotFoundError(DomainError):
@@ -31,3 +31,11 @@ def get_owned_customer(db: Session, authenticated_id: str, customer_id: str) -> 
     if customer.public_id != customer_id:
         raise CustomerNotFoundError()
     return customer
+
+
+def get_owned_mailing_address(
+    db: Session, authenticated_id: str, customer_id: str
+) -> MailingAddress | None:
+    """Return the authenticated customer's registered address, or None if there is none."""
+    customer = get_owned_customer(db, authenticated_id, customer_id)
+    return repository.get_mailing_address(db, customer.id)

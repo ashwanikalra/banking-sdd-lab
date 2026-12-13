@@ -263,13 +263,15 @@ Fees, eligibility, and effects always come from the server (A2).
 
 ## 10. Implementation Tasks
 
-- [ ] **T1: `REPLACED` status exists in new and upgraded databases** (AC-25, AC-45)
+- [x] **T1: `REPLACED` status exists in new and upgraded databases** (AC-25, AC-45)
   - Change: `app/cards/models.py`; rebuild step in `scripts/init_db.py`; `tests/test_init_db_upgrade.py`; block and unblock tests for `REPLACED` in `tests/test_replacements_api.py`
   - Verify: upgrade tests (rows preserved, `REPLACED` accepted, unknown status rejected, second run unchanged, rollback on failure); block and unblock on `REPLACED` return 409 with `current_status: REPLACED`; full suite passes
-- [ ] **T2: Customers can have a registered mailing address** (AC-32, AC-35, AC-45, AC-49, AC-50)
+  - Result: 2026-12-13: `python -m pytest` → 92 passed, 0 failed (72 baseline, 20 new); Ruff check and format check clean. The addresses in AC-45 remain for T2.
+- [x] **T2: Customers can have a registered mailing address** (AC-32, AC-35, AC-45, AC-49, AC-50)
   - Change: `app/customers/models.py`, `repository.py`, `service.py`; seed, backfill, and missing-address warning in `scripts/init_db.py`; `hide_parameters` in `app/core/database.py`
   - Verify: fresh seed and repeat run; backfill of a baseline database; existing address not overwritten; upgrade that completes with a warning when a customer has no known address; ownership and no-address unit tests; profile response has no address; profile, card list, block, and unblock work for a customer without an address
   - Depends on: T1
+  - Result: 2026-12-13: `python -m pytest` → 107 passed, 0 failed (72 baseline, 35 new for T1 and T2); Ruff check and format check clean. `python -m scripts.init_db` run twice on a copy of `banking.db` → exit 0, both addresses added, existing rows unchanged.
 - [ ] **T3: The API reports replacement eligibility for a card** (AC-7, AC-8, AC-9, AC-20, AC-21, AC-22, AC-48)
   - Change: `app/core/clock.py`; `app/replacements/` (model, repository, eligibility function, schema, router); `app/main.py`; model import in `scripts/init_db.py`
   - Verify: unit tests for each cause, precedence, and expiry boundary; API tests for each status, and for 401 and 404 outcomes; constraint test for the partial unique index

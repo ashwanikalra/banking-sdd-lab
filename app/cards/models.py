@@ -10,6 +10,7 @@ class CardStatus(StrEnum):
     ACTIVE = "ACTIVE"
     BLOCKED = "BLOCKED"
     INACTIVE = "INACTIVE"
+    REPLACED = "REPLACED"
 
 
 class CardAction(StrEnum):

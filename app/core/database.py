@@ -12,7 +12,12 @@ class Base(DeclarativeBase):
 
 
 def create_db_engine(database_url: str) -> Engine:
-    engine = create_engine(database_url, connect_args={"check_same_thread": False})
+    engine = create_engine(
+        database_url,
+        connect_args={"check_same_thread": False},
+        # Database errors are logged, and bound values can include a mailing address.
+        hide_parameters=True,
+    )
 
     @event.listens_for(engine, "connect")
     def _enable_foreign_keys(dbapi_connection, _connection_record) -> None:
