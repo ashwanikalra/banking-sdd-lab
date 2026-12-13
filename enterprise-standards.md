@@ -22,7 +22,7 @@ These standards apply to every change in this repository. **MUST** is mandatory.
 - **B3.** Status codes MUST be used consistently: `200` OK, `201` created, `204` no content, `400`/`422` invalid input, `401` unauthenticated, `403` forbidden action, `404` not found **or not owned by the caller**, `409` state conflict, `500` unexpected error.
 - **B4.** Every request body, query parameter, and response MUST be defined with explicit Pydantic models. Endpoints MUST NOT accept or return untyped dictionaries or ORM objects directly.
 - **B5.** Response models MUST expose only the fields the client needs. Internal identifiers, audit fields, and sensitive values MUST NOT leak through serialization.
-- **B6.** All errors MUST use a single JSON error shape: `{"error": {"code": "<MACHINE_CODE>", "message": "<human-readable>", "details": [...]}}`. Error codes are stable, UPPER_SNAKE_CASE strings documented in the relevant spec.
+- **B6.** All errors MUST use a single JSON error shape: `{"error": {"code": "<MACHINE_CODE>", "message": "<human-readable>", "details": [...]}}`. Error codes MUST be stable, UPPER_SNAKE_CASE strings documented in the relevant technical plan or API contract.
 - **B7.** Error responses MUST NOT expose stack traces, SQL, file paths, or internal exception messages.
 - **B8.** Each service module MUST own its data. Other features access that data through the owning service, not by querying its tables directly.
 - **B9.** State-changing operations SHOULD be idempotent where the spec allows it (for example, repeating a request that sets a resource to a state it is already in returns its current state rather than an error), and the spec MUST state the intended behavior.
