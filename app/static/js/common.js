@@ -5,12 +5,18 @@
 
 const API_BASE = "/api/v1";
 const NETWORK_ERROR_MESSAGE = "Unable to reach the server. Please try again.";
+const CARD_EXPIRED_MESSAGE =
+  "This card has expired and can't be replaced here. Please use the card renewal process.";
+const NO_ELIGIBLE_ADDRESS_MESSAGE =
+  "This card can't be replaced here because we don't have a registered Canadian mailing address " +
+  "for you. Please update your address through the bank's address-update process.";
 
 class ApiError extends Error {
-  constructor(message, code, status) {
+  constructor(message, code, status, details = []) {
     super(message);
     this.code = code;
     this.status = status;
+    this.details = details;
   }
 }
 
@@ -38,6 +44,7 @@ async function apiRequest(path, options = {}) {
       (error && error.message) || "Something went wrong. Please try again.",
       (error && error.code) || "UNKNOWN_ERROR",
       response.status,
+      (error && error.details) || [],
     );
   }
   return body;
@@ -56,7 +63,12 @@ function clearMessage() {
   el.textContent = "";
 }
 
-const STATUS_LABELS = { ACTIVE: "Active", BLOCKED: "Blocked", INACTIVE: "Inactive" };
+const STATUS_LABELS = {
+  ACTIVE: "Active",
+  BLOCKED: "Blocked",
+  INACTIVE: "Inactive",
+  REPLACED: "Replaced",
+};
 
 function applyStatusBadge(el, status) {
   el.className = "badge badge-" + status.toLowerCase();
@@ -70,6 +82,15 @@ function formatExpiry(month, year) {
 function formatDate(isoDate) {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+// For a date and time with a time zone. formatDate is for dates without a time.
+function formatTimestampDate(isoTimestamp) {
+  return new Date(isoTimestamp).toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",
     day: "numeric",

@@ -51,6 +51,16 @@ def get_card(db: Session, authenticated_id: str, customer_id: str, card_id: str)
     return card
 
 
+def set_status_if_current(
+    db: Session, card: DebitCard, expected: CardStatus, new: CardStatus
+) -> bool:
+    """Set the status only if the stored one is still ``expected``. Returns whether it was.
+
+    Does not commit: the caller owns the transaction and must have checked ownership.
+    """
+    return repository.update_status_if_current(db, card.id, expected, new)
+
+
 def change_status(
     db: Session, authenticated_id: str, customer_id: str, card_id: str, action: CardAction
 ) -> DebitCard:

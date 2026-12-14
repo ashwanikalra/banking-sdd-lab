@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replace card | Lumen Bank</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">Demo portal: all customers, cards and data are fictional.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Lumen Bank</a>
+      <span class="customer-name" id="header-customer-name"></span>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <a class="back-link" id="back-link" href="/">&larr; Back to dashboard</a>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <div id="content" hidden>
+      <section class="panel flow-step" id="step-reason" aria-labelledby="reason-heading" hidden>
+        <h1 id="reason-heading" tabindex="-1">Replace your card</h1>
+        <dl class="details">
+          <div><dt>Card</dt><dd id="reason-card-name"></dd></div>
+          <div><dt>Card number</dt><dd id="reason-card-number" class="mono"></dd></div>
+        </dl>
+        <form id="reason-form">
+          <fieldset class="choices">
+            <legend>Why do you need a replacement?</legend>
+            <div id="reason-choices"></div>
+          </fieldset>
+          <div class="actions">
+            <button type="submit" class="button button-primary">Continue</button>
+            <button type="button" class="button button-secondary" data-cancel>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel flow-step" id="step-review" aria-labelledby="review-heading" hidden>
+        <h1 id="review-heading" tabindex="-1">Review your request</h1>
+        <dl class="details">
+          <div>
+            <dt>Card</dt>
+            <dd><span id="review-card-name"></span><br><span id="review-card-number" class="mono"></span></dd>
+          </div>
+          <div><dt>Reason</dt><dd id="review-reason"></dd></div>
+          <div><dt>Replacement fee</dt><dd id="review-fee"></dd></div>
+        </dl>
+
+        <h2>Your existing card</h2>
+        <p id="review-card-effect"></p>
+
+        <h2>Mailing address</h2>
+        <address id="review-address"></address>
+        <p>Your new card will be mailed to this address.</p>
+        <p>If this address is incorrect, please update it through the bank's address-update process before requesting a replacement.</p>
+
+        <h2>Delivery</h2>
+        <p id="review-delivery"></p>
+
+        <form id="review-form">
+          <label class="choice">
+            <input type="checkbox" id="confirm-checkbox">
+            <span>I have reviewed the fee and confirm my mailing address is correct.</span>
+          </label>
+          <div class="actions">
+            <button type="submit" class="button button-primary" id="submit-button" disabled>Submit request</button>
+            <button type="button" class="button button-secondary" id="change-reason-button">Back</button>
+            <button type="button" class="button button-secondary" data-cancel>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel flow-step" id="step-confirmation" aria-labelledby="confirmation-heading" hidden>
+        <h1 id="confirmation-heading" tabindex="-1">Your replacement request has been received.</h1>
+        <dl class="details">
+          <div><dt>Reference</dt><dd id="confirmation-reference" class="mono"></dd></div>
+          <div><dt>Submitted on</dt><dd id="confirmation-submitted-at"></dd></div>
+          <div><dt>Reason</dt><dd id="confirmation-reason"></dd></div>
+          <div><dt>Replacement fee</dt><dd id="confirmation-fee"></dd></div>
+          <div><dt>Card status</dt><dd id="confirmation-card-status"></dd></div>
+        </dl>
+
+        <h2>What happens next</h2>
+        <p>Your new card will be mailed to your registered address:</p>
+        <address id="confirmation-address"></address>
+        <p id="confirmation-card-effect"></p>
+        <p id="confirmation-delivery"></p>
+        <p id="confirmation-fee-note" hidden>The fee is collected outside the portal.</p>
+      </section>
+    </div>
+
+    <p id="loading" class="loading">Loading replacement details…</p>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/replace-card.js"></script>
+</body>
+</html>

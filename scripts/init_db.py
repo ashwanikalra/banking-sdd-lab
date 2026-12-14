@@ -19,6 +19,7 @@ from app.core.config import get_settings
 from app.core.database import Base, create_db_engine
 from app.core.logging_setup import configure_logging
 from app.customers.models import Customer, MailingAddress
+from app.replacements import models as _replacement_models  # noqa: F401  (registers its table)
 
 logger = logging.getLogger(__name__)
 

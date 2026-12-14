@@ -21,6 +21,40 @@ function renderCard(card) {
   document.getElementById("block-button").hidden = !actions.includes("BLOCK");
   document.getElementById("unblock-button").hidden = !actions.includes("UNBLOCK");
   document.getElementById("inactive-note").hidden = card.status !== "INACTIVE";
+  document.getElementById("replaced-note").hidden = card.status !== "REPLACED";
+}
+
+function replacementNote(eligibility) {
+  if (eligibility.active_request) {
+    const { reference, submitted_at: submittedAt } = eligibility.active_request;
+    return "A replacement was requested on " + formatTimestampDate(submittedAt) +
+      " (reference " + reference + ").";
+  }
+  if (eligibility.unavailable_cause === "CARD_EXPIRED") return CARD_EXPIRED_MESSAGE;
+  if (eligibility.unavailable_cause === "NO_ELIGIBLE_ADDRESS") return NO_ELIGIBLE_ADDRESS_MESSAGE;
+  return "";
+}
+
+function renderReplacement(eligibility) {
+  const link = document.getElementById("replace-link");
+  link.href = "/replace-card.html?card_id=" + encodeURIComponent(state.card.card_id);
+  link.hidden = !eligibility.eligible;
+
+  const note = document.getElementById("replacement-note");
+  note.textContent = replacementNote(eligibility);
+  note.hidden = !note.textContent;
+}
+
+// The card and its block and unblock controls stay available if this fails.
+async function loadReplacement() {
+  try {
+    renderReplacement(await apiRequest(
+      "/customers/" + encodeURIComponent(state.customerId) +
+        "/cards/" + encodeURIComponent(state.card.card_id) + "/replacement-eligibility",
+    ));
+  } catch (error) {
+    showMessage("error", error.message);
+  }
 }
 
 function setBusy(button, busy) {
@@ -78,7 +112,9 @@ async function loadCard() {
     document.getElementById("content").hidden = false;
   } catch (error) {
     showPageError(error);
+    return;
   }
+  await loadReplacement();
 }
 
 const blockButton = document.getElementById("block-button");

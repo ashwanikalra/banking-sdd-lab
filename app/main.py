@@ -13,6 +13,7 @@ from app.core.database import create_db_engine, create_session_factory
 from app.core.errors import register_error_handlers
 from app.core.logging_setup import configure_logging, request_id_var
 from app.customers.router import router as customers_router
+from app.replacements.router import router as replacements_router
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -40,6 +41,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
     app.include_router(customers_router)
     app.include_router(cards_router)
+    app.include_router(replacements_router)
 
     # Pages are served by explicit routes rather than a catch-all mount so that
     # unknown API paths and wrong methods still produce the standard JSON errors.
@@ -50,6 +52,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/cards.html", include_in_schema=False)
     def card_details_page() -> FileResponse:
         return FileResponse(STATIC_DIR / "cards.html")
+
+    @app.get("/replace-card.html", include_in_schema=False)
+    def replace_card_page() -> FileResponse:
+        return FileResponse(STATIC_DIR / "replace-card.html")
 
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     return app

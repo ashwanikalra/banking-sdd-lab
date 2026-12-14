@@ -272,27 +272,34 @@ Fees, eligibility, and effects always come from the server (A2).
   - Verify: fresh seed and repeat run; backfill of a baseline database; existing address not overwritten; upgrade that completes with a warning when a customer has no known address; ownership and no-address unit tests; profile response has no address; profile, card list, block, and unblock work for a customer without an address
   - Depends on: T1
   - Result: 2026-12-13: `python -m pytest` → 107 passed, 0 failed (72 baseline, 35 new for T1 and T2); Ruff check and format check clean. `python -m scripts.init_db` run twice on a copy of `banking.db` → exit 0, both addresses added, existing rows unchanged.
-- [ ] **T3: The API reports replacement eligibility for a card** (AC-7, AC-8, AC-9, AC-20, AC-21, AC-22, AC-48)
+- [x] **T3: The API reports replacement eligibility for a card** (AC-7, AC-8, AC-9, AC-20, AC-21, AC-22, AC-48)
   - Change: `app/core/clock.py`; `app/replacements/` (model, repository, eligibility function, schema, router); `app/main.py`; model import in `scripts/init_db.py`
   - Verify: unit tests for each cause, precedence, and expiry boundary; API tests for each status, and for 401 and 404 outcomes; constraint test for the partial unique index
   - Depends on: T1, T2
-- [ ] **T4: The API gives the replacement options** (AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-17, AC-20, AC-21, AC-22, AC-24, AC-33, AC-36, AC-42, AC-46, AC-47, AC-48)
+  - Result: 2026-12-13: `python -m pytest` → 139 passed, 0 failed (72 baseline, 67 new for T1 to T3); Ruff check and format check clean. `python -m scripts.init_db` on a new temporary database creates `replacement_requests` with its partial unique index.
+- [x] **T4: The API gives the replacement options** (AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-17, AC-20, AC-21, AC-22, AC-24, AC-33, AC-36, AC-42, AC-46, AC-47, AC-48)
   - Change: options function, fee table, errors, and schemas in `app/replacements/`
   - Verify: API tests for `ACTIVE` and `BLOCKED` cards, both customers' addresses and fees, each 409 with its `details`, no address in any refusal, and no internal identifiers; identical refusals for a missing and a non-Canadian address
   - Depends on: T2, T3
-- [ ] **T5: The API accepts a replacement request** (AC-6, AC-7, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-26, AC-34, AC-36, AC-39, AC-40, AC-42, AC-44, AC-46, AC-47, AC-48)
+  - Result: 2026-12-13: `python -m pytest` → 154 passed, 0 failed (72 baseline, 82 new for T1 to T4); Ruff check and format check clean.
+- [x] **T5: The API accepts a replacement request** (AC-6, AC-7, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20, AC-21, AC-22, AC-23, AC-24, AC-26, AC-34, AC-36, AC-39, AC-40, AC-42, AC-44, AC-46, AC-47, AC-48)
   - Change: `submit_request`, reference generator, and POST route with its ownership dependency in `app/replacements/`; `set_status_if_current` in `app/cards/service.py`
   - Verify: API and unit tests for each listed AC, including the concurrency, collision, failure, and log tests in section 9; `confirmed` values `false`, `1`, `"true"`, and missing return 422; an invalid body for another customer's card returns 404; an address that stops being eligible after the options call is refused at submission
   - Depends on: T4
-- [ ] **T6: Card details and the dashboard show replacement state** (AC-28, AC-31, AC-51)
+  - Result: 2026-12-13: `python -m pytest` → 223 passed, 0 failed (72 baseline, 151 new for T1 to T5); Ruff check and format check clean. The concurrency tests passed 25 repeated runs, and fail when the unique index or the conditional status update is removed. The screens in AC-39 remain for T7.
+- [x] **T6: Card details and the dashboard show replacement state** (AC-28, AC-31, AC-51)
   - Change: `app/static/cards.html`, `js/card.js`, `js/common.js`, `css/styles.css`
   - Verify: existing page-serving test passes; manual check of the six card states (eligible, pending, expired, no eligible address, `INACTIVE`, `REPLACED`), the dashboard badge, and block and unblock
   - Depends on: T3
-- [ ] **T7: Customers can complete the replacement flow** (AC-29, AC-30, AC-31, AC-37, AC-38, AC-39, AC-41, AC-43, AC-51)
+  - Result: 2026-12-13: page-serving test passes. Browser check in headless Chrome on a temporary database → 20 of 20 checks passed: the six card states, the dashboard badge, block and unblock, a failed eligibility call, and 375 px width.
+- [x] **T7: Customers can complete the replacement flow** (AC-29, AC-30, AC-31, AC-37, AC-38, AC-39, AC-41, AC-43, AC-51)
   - Change: `app/static/replace-card.html`, `js/replace-card.js`, `css/styles.css`; page route in `app/main.py`
   - Verify: automated test that the page and script are served; manual run of all three reasons, Damaged on both `ACTIVE` and `BLOCKED`, cancel and back, duplicate, ineligible, no eligible address, and network errors
   - Depends on: T5, T6
-- [ ] **T8: Full regression and recorded manual checks** (AC-27, and the manual ACs in section 9)
+  - Result: 2026-12-13: `python -m pytest` → 224 passed, 0 failed, including the page and script test. Browser run in headless Chrome on a temporary database → 77 of 77 checks passed, covering every case under Verify.
+- [x] **T8: Full regression and recorded manual checks** (AC-27, and the manual ACs in section 9)
   - Change: none, except recording results here
   - Verify: full suite, Ruff check, and format check pass, with no baseline test edited (`git diff` against `4361406`); upgrade run on a copy of an existing `banking.db`; manual results recorded per AC (E7)
   - Depends on: T1 to T7
+  - Result: 2026-12-13: `python -m pytest` → 224 passed, 0 failed; Ruff check and format check clean; no baseline test changed since `4361406`. `python -m scripts.init_db` run twice on a copy of `banking.db` → exit 0, both addresses added, existing rows unchanged, second run no change.
+  - Result (manual ACs): observed by Claude in headless Chrome at 1280 px and 375 px, with one keyboard-only run: AC-28, AC-29, AC-30, AC-31, AC-37, AC-38, AC-39, AC-41, AC-43, AC-51 → all passed (97 checks and screenshots). Not checked with a screen reader or another browser.
